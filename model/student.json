@@ -1,0 +1,490 @@
+{
+  "size": 160,
+  "sha256": "b52bcc294b2103b7bc8028f6dfe1cbda85326f5d2c25b8ea3ce26d4d71463cb3",
+  "layers": [
+    {
+      "op": "input",
+      "inputs": []
+    },
+    {
+      "op": "conv",
+      "ic": 1,
+      "oc": 16,
+      "k": 3,
+      "stride": 2,
+      "offset": 0,
+      "inputs": [
+        0
+      ]
+    },
+    {
+      "op": "conv",
+      "ic": 1,
+      "oc": 16,
+      "k": 3,
+      "stride": 2,
+      "offset": 112,
+      "inputs": [
+        0
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        2
+      ],
+      "slope": 0.11993660032749176
+    },
+    {
+      "op": "conv",
+      "ic": 16,
+      "oc": 16,
+      "k": 3,
+      "stride": 1,
+      "offset": 224,
+      "inputs": [
+        3
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        4
+      ],
+      "slope": 0.11134584248065948
+    },
+    {
+      "op": "add",
+      "inputs": [
+        5,
+        1
+      ]
+    },
+    {
+      "op": "conv",
+      "ic": 16,
+      "oc": 32,
+      "k": 3,
+      "stride": 2,
+      "offset": 1956,
+      "inputs": [
+        6
+      ]
+    },
+    {
+      "op": "conv",
+      "ic": 16,
+      "oc": 32,
+      "k": 3,
+      "stride": 2,
+      "offset": 5420,
+      "inputs": [
+        6
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        8
+      ],
+      "slope": -0.14003722369670868
+    },
+    {
+      "op": "conv",
+      "ic": 32,
+      "oc": 32,
+      "k": 3,
+      "stride": 1,
+      "offset": 8884,
+      "inputs": [
+        9
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        10
+      ],
+      "slope": 0.17645762860774994
+    },
+    {
+      "op": "add",
+      "inputs": [
+        11,
+        7
+      ]
+    },
+    {
+      "op": "conv",
+      "ic": 32,
+      "oc": 64,
+      "k": 3,
+      "stride": 2,
+      "offset": 15804,
+      "inputs": [
+        12
+      ]
+    },
+    {
+      "op": "conv",
+      "ic": 32,
+      "oc": 64,
+      "k": 3,
+      "stride": 2,
+      "offset": 29644,
+      "inputs": [
+        12
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        14
+      ],
+      "slope": -0.20312568545341492
+    },
+    {
+      "op": "conv",
+      "ic": 64,
+      "oc": 64,
+      "k": 3,
+      "stride": 1,
+      "offset": 43484,
+      "inputs": [
+        15
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        16
+      ],
+      "slope": 0.006771255284547806
+    },
+    {
+      "op": "add",
+      "inputs": [
+        17,
+        13
+      ]
+    },
+    {
+      "op": "conv",
+      "ic": 64,
+      "oc": 128,
+      "k": 3,
+      "stride": 2,
+      "offset": 71148,
+      "inputs": [
+        18
+      ]
+    },
+    {
+      "op": "conv",
+      "ic": 64,
+      "oc": 128,
+      "k": 3,
+      "stride": 2,
+      "offset": 126476,
+      "inputs": [
+        18
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        20
+      ],
+      "slope": -0.11921747028827667
+    },
+    {
+      "op": "conv",
+      "ic": 128,
+      "oc": 128,
+      "k": 3,
+      "stride": 1,
+      "offset": 181804,
+      "inputs": [
+        21
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        22
+      ],
+      "slope": -0.3505147695541382
+    },
+    {
+      "op": "add",
+      "inputs": [
+        23,
+        19
+      ]
+    },
+    {
+      "op": "conv",
+      "ic": 128,
+      "oc": 256,
+      "k": 1,
+      "stride": 1,
+      "offset": 292428,
+      "inputs": [
+        24
+      ]
+    },
+    {
+      "op": "conv",
+      "ic": 128,
+      "oc": 256,
+      "k": 3,
+      "stride": 1,
+      "offset": 300684,
+      "inputs": [
+        24
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        26
+      ],
+      "slope": -0.13818275928497314
+    },
+    {
+      "op": "conv",
+      "ic": 256,
+      "oc": 256,
+      "k": 3,
+      "stride": 1,
+      "offset": 521932,
+      "inputs": [
+        27
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        28
+      ],
+      "slope": -0.659504234790802
+    },
+    {
+      "op": "add",
+      "inputs": [
+        29,
+        25
+      ]
+    },
+    {
+      "op": "cat",
+      "inputs": [
+        24,
+        30
+      ]
+    },
+    {
+      "op": "up",
+      "ic": 384,
+      "oc": 64,
+      "k": 3,
+      "stride": 2,
+      "offset": 964364,
+      "inputs": [
+        31
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        32
+      ],
+      "slope": -0.0522913821041584
+    },
+    {
+      "op": "conv",
+      "ic": 64,
+      "oc": 64,
+      "k": 3,
+      "stride": 1,
+      "offset": 1130268,
+      "inputs": [
+        33
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        34
+      ],
+      "slope": 0.022555051371455193
+    },
+    {
+      "op": "add",
+      "inputs": [
+        35,
+        33
+      ]
+    },
+    {
+      "op": "cat",
+      "inputs": [
+        18,
+        36
+      ]
+    },
+    {
+      "op": "up",
+      "ic": 128,
+      "oc": 32,
+      "k": 3,
+      "stride": 2,
+      "offset": 1157932,
+      "inputs": [
+        37
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        38
+      ],
+      "slope": -0.09025721997022629
+    },
+    {
+      "op": "conv",
+      "ic": 32,
+      "oc": 32,
+      "k": 3,
+      "stride": 1,
+      "offset": 1185588,
+      "inputs": [
+        39
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        40
+      ],
+      "slope": -0.06526881456375122
+    },
+    {
+      "op": "add",
+      "inputs": [
+        41,
+        39
+      ]
+    },
+    {
+      "op": "cat",
+      "inputs": [
+        12,
+        42
+      ]
+    },
+    {
+      "op": "up",
+      "ic": 64,
+      "oc": 16,
+      "k": 3,
+      "stride": 2,
+      "offset": 1192508,
+      "inputs": [
+        43
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        44
+      ],
+      "slope": -0.05258684232831001
+    },
+    {
+      "op": "conv",
+      "ic": 16,
+      "oc": 16,
+      "k": 3,
+      "stride": 1,
+      "offset": 1199424,
+      "inputs": [
+        45
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        46
+      ],
+      "slope": 0.10439781844615936
+    },
+    {
+      "op": "add",
+      "inputs": [
+        47,
+        45
+      ]
+    },
+    {
+      "op": "cat",
+      "inputs": [
+        6,
+        48
+      ]
+    },
+    {
+      "op": "up",
+      "ic": 32,
+      "oc": 8,
+      "k": 3,
+      "stride": 2,
+      "offset": 1201156,
+      "inputs": [
+        49
+      ]
+    },
+    {
+      "op": "norm",
+      "eps": 1e-05,
+      "inputs": [
+        50
+      ],
+      "slope": 0.1696949601173401
+    },
+    {
+      "op": "conv",
+      "ic": 8,
+      "oc": 8,
+      "k": 3,
+      "stride": 1,
+      "offset": 1202886,
+      "inputs": [
+        51
+      ]
+    },
+    {
+      "op": "add",
+      "inputs": [
+        52,
+        51
+      ]
+    }
+  ]
+}

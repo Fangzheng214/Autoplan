@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AutoPlan · 腰椎分割与自动规划</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.webgpu.min.js"}}</script>
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg width="34" height="38" viewBox="0 0 34 38" fill="none" aria-hidden="true">
+  <g stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><path d="M6 5 16 9 27 5M4 15 14 19 25 15M6 25 16 29 27 25"/></g></svg>AutoPlan</div>
+  <span class="title">腰椎分割与自动规划</span>
+  <span id="device" class="badge">检测 WebGPU</span>
+  <button id="help" class="plain">使用说明</button>
+</div></header>
+<main class="wrap">
+  <div class="intro"><h1>三维规划工作台</h1><span>仅供科研演示，不能用于临床决策</span></div>
+  <div class="workspace">
+  <aside>
+    <section>
+      <h2><b>01</b> 导入 CT <button class="plain" id="clear" disabled>清空</button></h2>
+      <div class="row">
+        <label>主椎层级<select id="level"><option>L1</option><option>L2</option><option>L3</option><option>L4</option><option>L5</option></select></label>
+        <label class="check"><input id="pair" type="checkbox">添加相邻椎</label>
+      </div>
+      <label class="file" id="fileBox">
+        <input type="file" id="primary" accept=".nii,.nii.gz" aria-label="选择主椎 CT">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5c0 1 .6 2 2 2h12c1.4 0 2-1 2-2v-5"/></svg>
+        <strong id="fileName">选择单椎 CT</strong>
+        <small>灰度 NIfTI · .nii 或 .nii.gz</small>
+      </label>
+      <div id="neighbor" hidden>
+        <label>相邻层级<select id="adjacent"></select></label>
+        <label class="file"><input type="file" id="secondary" accept=".nii,.nii.gz" aria-label="选择相邻椎 CT"><strong id="secondName">选择相邻椎 CT</strong></label>
+        <small>请使用同一病例、保留原空间坐标的两份单椎 CT。</small>
+      </div>
+      <button id="run" class="primary" disabled>开始 WebGPU 分割</button>
+      <div id="downloads"></div>
+    </section>
+    <section>
+      <h2><b>02</b> 自动规划</h2>
+      <div class="row">
+      <label>术式<select id="procedure">
+        <optgroup label="单椎"><option value="pedicle_screw">椎弓根螺钉</option><option value="laminectomy">全椎板切除</option><option value="hemilaminectomy">半椎板切除</option></optgroup>
+        <optgroup label="相邻双椎"><option value="plif">PLIF</option><option value="tlif">TLIF</option><option value="ield">IELD</option><option value="teld">TELD</option><option value="ube">UBE</option></optgroup>
+      </select></label>
+      <label>术侧<select id="side"><option value="left">左侧</option><option value="right">右侧</option><option value="" disabled>双侧</option></select></label>
+      </div>
+      <small id="requirement"></small>
+      <button id="plan" class="primary" disabled>生成规划</button>
+      <div id="result" hidden>
+        <div id="summary"></div>
+        <button id="export" class="secondary">下载规划 JSON</button>
+      </div>
+    </section>
+    <p class="privacy">CT 只在当前浏览器中处理，不会上传。</p>
+  </aside>
+  <article>
+    <div class="bar"><h2>三维视图</h2><span id="dimensions"></span>
+      <button id="reset" class="plain" disabled>重置视角</button></div>
+    <div class="viewport">
+      <canvas id="canvas" hidden aria-label="三维分割和规划视图"></canvas>
+      <div id="poster">
+        <img src="assets/substructures.png" alt="腰椎亚结构与切除范围示意图">
+        <span>研究示意图 · 导入并分割后显示你的数据</span>
+      </div>
+      <div id="camera" hidden><button data-view="0,-1,0">后视</button><button data-view="1,0,0">右视</button><button data-view="0,-0.001,1">上视</button></div>
+      <div id="tools" hidden><label>骨骼不透明度 <input id="opacity" type="range" min="5" max="100" value="100"></label>
+      <label id="overlayLabel" hidden><input type="checkbox" id="overlay" checked>显示规划</label></div>
+    </div>
+    <div id="legend" hidden></div>
+    <div class="status" role="status"><progress id="progress" hidden max="1"></progress><span id="status">请选择已裁剪的腰椎灰度 CT。</span></div>
+  </article>
+  </div>
+</main>
+<dialog id="instructions"><h2>使用说明</h2>
+  <p>用新版桌面 Chrome 或 Edge 通过 HTTPS 访问，并开启硬件加速。WebGPU 调用浏览器可用的计算设备，无需安装 Python 或 CUDA。</p>
+  <ol><li>选择 L1–L5 和一份已裁剪的单椎灰度 CT。支持毫米单位的三维 NIfTI-1，灰度值应为 HU。不能直接使用 DICOM、整段脊柱或分割标签。</li>
+  <li>分割模型约 19 MB。首次规划另需下载约 31 MB 的运行组件。所有计算均在浏览器内完成。</li>
+  <li>拖动旋转，滚轮缩放，右键拖动平移。点击结构名称切换显隐。先核对分割和方向，再选择术式与术侧。双椎术式需要同一病例的相邻单椎 CT。</li>
+  <li>可下载原网格的 NIfTI 标签及以 RAS 毫米坐标表示的规划 JSON。更换数据前请保存结果。</li></ol>
+  <p>请使用已脱敏且获得授权的数据。该研究原型未经临床验证。</p>
+  <button class="primary" id="close">知道了</button>
+</dialog>
+</body>
+</html>
